@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Tab } from '../App'
+import type { Tab } from '../App'
 import { Sun, Moon, Bell, Shield, FileDown, ChevronRight, Award, Flame, Calendar, Heart, ChevronLeft } from 'lucide-react'
 
 const badges = [

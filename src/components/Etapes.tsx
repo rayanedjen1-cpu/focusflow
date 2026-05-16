@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Tab } from '../App'
+import type { Tab } from '../App'
 import { CURRENT_STEP, COMPLETED_STEPS } from '../App'
 import {
   CheckCircle2, Lock, ChevronLeft, CalendarDays, BookOpen,

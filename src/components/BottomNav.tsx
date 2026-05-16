@@ -1,4 +1,4 @@
-import { Tab } from '../App'
+import type { Tab } from '../App'
 import { LayoutDashboard, ListChecks, CalendarDays, BookOpen, BarChart2 } from 'lucide-react'
 
 const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [

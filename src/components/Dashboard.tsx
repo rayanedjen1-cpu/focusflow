@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Tab } from '../App'
+import type { Tab } from '../App'
 import { Sun, Moon, Flame, Coffee, Dumbbell, BedDouble, CheckCircle2, Circle, ChevronRight, Trophy, Timer, Zap, User, BookOpen } from 'lucide-react'
 
 const tasks = [
