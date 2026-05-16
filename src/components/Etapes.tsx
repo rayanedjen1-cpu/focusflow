@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Tab } from '../App'
-import { CURRENT_STEP, COMPLETED_STEPS } from '../App'
+import { CURRENT_STEP, COMPLETED_STEPS } from '../constants'
 import {
   CheckCircle2, Lock, ChevronLeft, CalendarDays, BookOpen,
   ListTodo, Target, LayoutGrid, FolderOpen, FileText, BedDouble,

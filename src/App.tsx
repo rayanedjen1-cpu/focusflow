@@ -11,10 +11,6 @@ import './index.css'
 
 export type Tab = 'dashboard' | 'etapes' | 'agenda' | 'carnet' | 'suivi' | 'profil'
 
-// Marie est à l'étape 4, donc étapes 1-3 débloquées
-export const CURRENT_STEP = 4
-export const COMPLETED_STEPS = [1, 2, 3]
-
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard')
   const [darkMode, setDarkMode] = useState(false)

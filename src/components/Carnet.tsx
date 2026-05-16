@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { COMPLETED_STEPS } from '../App'
+import { COMPLETED_STEPS } from '../constants'
 import { Plus, X, Lock, Trash2, Search, BrainCircuit, ListChecks, StickyNote, ChevronDown, ChevronUp, Check, Mic, Zap } from 'lucide-react'
 
 type NoteTag = 'idée' | 'important' | 'à faire' | 'référence'
