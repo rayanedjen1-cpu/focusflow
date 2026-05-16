@@ -1,0 +1,7 @@
+node_modules/
+dist/
+bundle.html
+.parcel-cache/
+.cache/
+*.local
+.DS_Store
