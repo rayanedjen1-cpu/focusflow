@@ -1,2 +1,2 @@
-export const CURRENT_STEP = 4
-export const COMPLETED_STEPS = [1, 2, 3]
+// Valeur par défaut pour les tests — remplacé par useProgress en prod
+export const DEFAULT_STEP = 1

@@ -1,22 +1,25 @@
 import { useState } from 'react'
 import type { Tab } from '../App'
-import { Sun, Moon, Bell, Shield, FileDown, ChevronRight, Award, Flame, Calendar, Heart, ChevronLeft } from 'lucide-react'
+import { Sun, Moon, Bell, Shield, FileDown, ChevronRight, Award, Flame, Calendar, Heart, ChevronLeft, RotateCcw } from 'lucide-react'
 
-const badges = [
-  { icon: '📅', label: '7 jours d\'agenda', unlocked: true },
-  { icon: '✅', label: 'Étape 1 complète', unlocked: true },
-  { icon: '📝', label: '50 notes créées', unlocked: true },
-  { icon: '🧘', label: 'Première méditation', unlocked: false },
-  { icon: '💪', label: '30 jours d\'exercice', unlocked: false },
-  { icon: '🏆', label: '16 étapes complètes', unlocked: false },
-]
-
-export default function Profil({ darkMode, setDarkMode, setTab }: {
+export default function Profil({ darkMode, setDarkMode, setTab, completedSteps, onReset }: {
   darkMode: boolean
   setDarkMode: (v: boolean) => void
   setTab: (t: Tab) => void
+  completedSteps: number[]
+  onReset: () => void
 }) {
   const [notifs, setNotifs] = useState(true)
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  const badges = [
+    { icon: '📅', label: '7 jours d\'agenda', unlocked: completedSteps.includes(1) },
+    { icon: '✅', label: 'Étape 1 complète', unlocked: completedSteps.includes(1) },
+    { icon: '📝', label: 'Carnet activé', unlocked: completedSteps.includes(2) },
+    { icon: '🧘', label: 'Première méditation', unlocked: false },
+    { icon: '💪', label: '30 jours d\'exercice', unlocked: false },
+    { icon: '🏆', label: '16 étapes complètes', unlocked: completedSteps.length >= 16 },
+  ]
 
   return (
     <div>
@@ -38,9 +41,9 @@ export default function Profil({ darkMode, setDarkMode, setTab }: {
 
         <div className="mt-5 grid grid-cols-3 gap-3">
           {[
-            { icon: <Flame size={16} />, label: 'Série active', value: '7 jours' },
-            { icon: <Calendar size={16} />, label: 'Étape actuelle', value: 'N°4 / 16' },
-            { icon: <Award size={16} />, label: 'Badges', value: '3 / 6' },
+            { icon: <Flame size={16} />, label: 'Étapes faites', value: `${completedSteps.length} / 16` },
+            { icon: <Calendar size={16} />, label: 'Étape actuelle', value: `N°${Math.min(completedSteps.length + 1, 16)} / 16` },
+            { icon: <Award size={16} />, label: 'Badges', value: `${badges.filter(b => b.unlocked).length} / ${badges.length}` },
           ].map(stat => (
             <div key={stat.label} className="bg-white/10 rounded-xl p-3 text-center">
               <div className="flex justify-center mb-1 text-slate-300">{stat.icon}</div>
@@ -101,6 +104,20 @@ export default function Profil({ darkMode, setDarkMode, setTab }: {
               <span className="text-sm text-slate-700 dark:text-slate-200 flex-1 text-left">Exporter mes données (PDF)</span>
               <ChevronRight size={16} className="text-slate-400" />
             </button>
+            {confirmReset ? (
+              <div className="px-4 py-3 bg-red-50 dark:bg-red-900/20">
+                <p className="text-xs text-red-700 dark:text-red-300 mb-2">Réinitialiser toute la progression ? Cette action est irréversible.</p>
+                <div className="flex gap-2">
+                  <button onClick={() => { onReset(); setConfirmReset(false); setTab('dashboard') }} className="flex-1 bg-red-600 hover:bg-red-700 text-white text-xs font-medium py-2 rounded-lg transition-colors">Confirmer</button>
+                  <button onClick={() => setConfirmReset(false)} className="flex-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium py-2 rounded-lg transition-colors">Annuler</button>
+                </div>
+              </div>
+            ) : (
+              <button onClick={() => setConfirmReset(true)} className="w-full flex items-center gap-3 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors">
+                <RotateCcw size={18} className="text-red-400" />
+                <span className="text-sm text-red-500 flex-1 text-left">Réinitialiser la progression</span>
+              </button>
+            )}
           </div>
         </div>
 

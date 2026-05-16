@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { COMPLETED_STEPS } from '../constants'
-import { Plus, X, Lock, Trash2, Search, BrainCircuit, ListChecks, StickyNote, ChevronDown, ChevronUp, Check, Mic, Zap } from 'lucide-react'
+import { Plus, X, Lock, Search, BrainCircuit, ListChecks, StickyNote, ChevronDown, ChevronUp, Check, Zap } from 'lucide-react'
 
 type NoteTag = 'idée' | 'important' | 'à faire' | 'référence'
 
@@ -54,8 +53,6 @@ const INITIAL_LISTS: CustomList[] = [
     { id: 2, text: 'Mettre à jour CV', done: false },
   ]},
 ]
-
-const ASSISTANT_UNLOCKED = COMPLETED_STEPS.includes(2)
 
 // ─── NOTES RAPIDES ────────────────────────────────────────────────────────────
 function NotesTab() {
@@ -359,13 +356,13 @@ function AssistantTab() {
 }
 
 // ─── MAIN ──────────────────────────────────────────────────────────────────────
-export default function Carnet() {
+export default function Carnet({ assistantUnlocked }: { assistantUnlocked: boolean }) {
   const [tab, setTab] = useState<'notes' | 'listes' | 'assistant'>('notes')
 
   const tabs = [
     { id: 'notes' as const, label: 'Notes rapides', icon: <StickyNote size={15} /> },
     { id: 'listes' as const, label: 'Mes listes', icon: <ListChecks size={15} /> },
-    { id: 'assistant' as const, label: 'Assistant', icon: <BrainCircuit size={15} />, locked: !ASSISTANT_UNLOCKED },
+    { id: 'assistant' as const, label: 'Assistant', icon: <BrainCircuit size={15} />, locked: !assistantUnlocked },
   ]
 
   return (
@@ -401,7 +398,7 @@ export default function Carnet() {
       {tab === 'notes' && <NotesTab />}
       {tab === 'listes' && <ListesTab />}
       {tab === 'assistant' && (
-        ASSISTANT_UNLOCKED
+        assistantUnlocked
           ? <AssistantTab />
           : (
             <div className="px-4 py-16 text-center">

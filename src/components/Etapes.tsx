@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { Tab } from '../App'
-import { CURRENT_STEP, COMPLETED_STEPS } from '../constants'
 import {
   CheckCircle2, Lock, ChevronLeft, CalendarDays, BookOpen,
   ListTodo, Target, LayoutGrid, FolderOpen, FileText, BedDouble,
@@ -173,14 +172,14 @@ const PHASES = [
   { id: 4, label: 'Phase 4', title: 'Action & Bilan', color: 'bg-violet-500', light: 'bg-violet-50 dark:bg-violet-900/20', border: 'border-violet-200 dark:border-violet-800', text: 'text-violet-700 dark:text-violet-300', steps: [13,14,15,16] },
 ]
 
-function StepStatus(n: number) {
-  if (COMPLETED_STEPS.includes(n)) return 'done'
-  if (n === CURRENT_STEP) return 'current'
-  if (n <= CURRENT_STEP + 1) return 'unlocked'
+function StepStatus(n: number, currentStep: number, completedSteps: number[]) {
+  if (completedSteps.includes(n)) return 'done'
+  if (n === currentStep) return 'current'
+  if (n <= currentStep + 1) return 'unlocked'
   return 'locked'
 }
 
-function EtapeDetail({ step, onBack }: { step: typeof STEPS[0]; onBack: () => void }) {
+function EtapeDetail({ step, onBack, onCompleteStep }: { step: typeof STEPS[0]; onBack: () => void; onCompleteStep?: (n: number) => void }) {
   const [done, setDone] = useState<boolean[]>(step.detail.exercises.map(() => false))
   const phase = PHASES.find(p => p.steps.includes(step.n))!
 
@@ -253,8 +252,8 @@ function EtapeDetail({ step, onBack }: { step: typeof STEPS[0]; onBack: () => vo
           </div>
         </div>
 
-        {done.every(Boolean) && (
-          <button className={`w-full text-white font-medium py-3 rounded-xl transition-colors ${phase.color} hover:opacity-90`}>
+        {done.every(Boolean) && onCompleteStep && (
+          <button onClick={() => { onCompleteStep(step.n); onBack() }} className={`w-full text-white font-medium py-3 rounded-xl transition-colors ${phase.color} hover:opacity-90`}>
             Marquer l'étape {step.n} comme complète
           </button>
         )}
@@ -263,12 +262,17 @@ function EtapeDetail({ step, onBack }: { step: typeof STEPS[0]; onBack: () => vo
   )
 }
 
-export default function Etapes({ setTab }: { setTab: (t: Tab) => void }) {
+export default function Etapes({ setTab, currentStep, completedSteps, onCompleteStep }: {
+  setTab: (t: Tab) => void
+  currentStep: number
+  completedSteps: number[]
+  onCompleteStep: (n: number) => void
+}) {
   const [selected, setSelected] = useState<typeof STEPS[0] | null>(null)
 
-  if (selected) return <EtapeDetail step={selected} onBack={() => setSelected(null)} />
+  if (selected) return <EtapeDetail step={selected} onBack={() => setSelected(null)} onCompleteStep={onCompleteStep} />
 
-  const completed = COMPLETED_STEPS.length
+  const completed = completedSteps.length
   const total = STEPS.length
 
   return (
@@ -276,7 +280,7 @@ export default function Etapes({ setTab }: { setTab: (t: Tab) => void }) {
       {/* Header */}
       <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-5 pt-12 pb-4">
         <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Programme en 16 étapes</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Lopez & Roques · Étape {CURRENT_STEP} en cours</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Lopez & Roques · Étape {currentStep} en cours</p>
         <div className="mt-3 flex items-center gap-3">
           <div className="flex-1 bg-slate-200 dark:bg-slate-700 rounded-full h-2">
             <div className="bg-blue-500 h-2 rounded-full transition-all" style={{ width: `${(completed / total) * 100}%` }} />
@@ -296,7 +300,7 @@ export default function Etapes({ setTab }: { setTab: (t: Tab) => void }) {
             <div className="grid grid-cols-2 gap-2">
               {phase.steps.map(n => {
                 const step = STEPS[n - 1]
-                const status = StepStatus(n)
+                const status = StepStatus(n, currentStep, completedSteps)
                 return (
                   <button
                     key={n}
